@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbf8f3" />
+    <title>دعوة زفاف محمد وسارة</title>
+    <!-- WhatsApp link preview: EDIT og:image with a real photo URL (full https link) -->
+    <meta property="og:title" content="دعوة زفاف محمد وسارة" />
+    <meta property="og:description" content="يسعدنا حضوركم ومشاركتنا فرحتنا" />
+    <meta property="og:image" content="https://placehold.co/1200x630/f0e5d2/8b6b3e?text=Wedding" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/decor.css" />
+    <link rel="stylesheet" href="css/intro.css" />
+  </head>
+  <body class="locked">
+    <!-- INTRO: closed envelope with wax seal (delete this block + "INTRO" CSS/JS to remove) -->
+    <div id="intro">
+      <div class="pocket"></div>
+      <div class="letter">
+        <small>بسم الله الرحمن الرحيم</small>
+        <div id="l-names"></div>
+        <small>ندعوكم لمشاركتنا فرحتنا</small>
+      </div>
+      <div class="flap">
+        <div class="flap-shape"></div>
+        <div class="lace l"></div>
+        <div class="lace r"></div>
+        <div class="ftxt">
+          <small>رسالة حب من</small>
+          <div id="i-names"></div>
+          <div id="i-guest"></div>
+        </div>
+        <div class="sealpos">
+          <button class="seal" id="seal" aria-label="افتح الدعوة">
+            <svg viewBox="0 0 140 180">
+              <defs>
+                <radialGradient id="sg" cx=".35" cy=".3" r=".9">
+                  <stop offset="0" stop-color="#fcf5e9" />
+                  <stop offset=".7" stop-color="#e4d3b9" />
+                  <stop offset="1" stop-color="#cdb895" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="70" cy="90" rx="66" ry="86" fill="url(#sg)" />
+              <ellipse
+                cx="70"
+                cy="90"
+                rx="60"
+                ry="80"
+                fill="none"
+                stroke="#d3c0a2"
+                stroke-width="5"
+                stroke-dasharray="0 8.5"
+                stroke-linecap="round"
+              />
+              <ellipse cx="70" cy="90" rx="52" ry="72" fill="none" stroke="#c9b390" stroke-width="1.5" />
+              <ellipse cx="70" cy="90" rx="49" ry="69" fill="none" stroke="#fff" stroke-opacity=".7" />
+              <g
+                transform="translate(50 34) scale(.67)"
+                fill="none"
+                stroke="#9a7b5c"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                style="filter: drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.8))"
+              >
+                <path d="M30 68V30" />
+                <path d="M30 30C14 26 14 6 30 2c16 4 16 24 0 28z" />
+                <path d="M30 50c-10-2-16-8-18-16 10 0 16 6 18 16zM30 46c8-2 14-8 16-14-9 0-14 5-16 14z" />
+              </g>
+              <text id="mono" x="70" y="132" text-anchor="middle"></text>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <small class="open-txt">اضغط على الختم لفتح الدعوة</small>
+    </div>
+    <main>
+      <header class="hero">
+        <div class="container">
+          <div class="pre">بسم الله الرحمن الرحيم<br /><span id="greet">يسعدنا دعوتكم لحضور زفاف</span></div>
+          <h1 id="names"></h1>
+          <div class="date" id="hero-date"></div>
+          <div class="collage" id="collage"></div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="container reveal">
+          <div class="rule">❀</div>
+          <div class="cd" aria-live="polite">
+            <div><b id="days">0</b><small>يوم</small></div>
+            <div><b id="hours">00</b><small>ساعة</small></div>
+            <div><b id="minutes">00</b><small>دقيقة</small></div>
+            <div><b id="seconds">00</b><small>ثانية</small></div>
+          </div>
+          <div class="rule">❀</div>
+          <div id="cd-msg"></div>
+        </div>
+      </section>
+
+      <section class="section story">
+        <div class="container reveal">
+          <h2 class="title">حكايتنا</h2>
+          <p id="story"></p>
+        </div>
+      </section>
+
+      <section class="section" id="details">
+        <div class="container reveal">
+          <h2 class="title">تفاصيل المناسبة</h2>
+          <div class="card">
+            <div class="row"><span>التاريخ</span><strong id="d-date"></strong></div>
+            <div class="row"><span>الوقت</span><strong id="d-time"></strong></div>
+            <div class="row"><span>المكان</span><strong id="v-name"></strong></div>
+            <div class="row">
+              <span>العنوان</span><strong style="font-size: 1.15rem" id="v-addr"></strong>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="cal">＋ أضف إلى التقويم</button>
+              <a class="btn btn-outline" id="dir" target="_blank" rel="noopener">الاتجاهات إلى القاعة ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="rsvp">
+        <div class="container">
+          <h2 class="title">تأكيد الحضور</h2>
+          <p class="sub">سجّلوا بياناتكم وستحصلون على دعوتكم الشخصية لإظهارها عند الدخول.</p>
+          <div class="card reveal" style="margin-top: 0">
+            <form id="form" novalidate>
+              <div class="field">
+                <label for="g-name">الاسم بالكامل *</label
+                ><input id="g-name" autocomplete="name" placeholder="اكتب اسمك" />
+              </div>
+              <div class="field">
+                <label for="g-phone">رقم الموبايل *</label
+                ><input id="g-phone" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" />
+              </div>
+              <div class="field">
+                <label for="g-count">عدد المرافقين (بدونك) *</label
+                ><input id="g-count" type="number" min="0" max="20" value="0" />
+              </div>
+              <div class="field hide" id="comp-wrap">
+                <label for="g-comp">أسماء المرافقين</label
+                ><textarea id="g-comp" placeholder="اسم في كل سطر"></textarea>
+              </div>
+              <div class="field">
+                <label for="g-msg">رسالة للعروسين (اختياري)</label
+                ><textarea id="g-msg" placeholder="اترك لنا رسالة جميلة..."></textarea>
+              </div>
+              <div class="err" id="err" role="alert"></div>
+              <button class="btn btn-primary" type="submit" style="width: 100%">إرسال تأكيد الحضور</button>
+              <p class="note">سيفتح واتساب لإرسال ردك للعريس، ثم تظهر لك دعوتك الشخصية لتحفظها.</p>
+            </form>
+            <div id="ticket-box">
+              <h3 class="title" style="font-size: 1.8rem">شكرًا لك، بانتظارك ✦</h3>
+              <canvas id="ticket" width="680" height="1040"></canvas>
+              <button class="btn btn-primary" id="dl">حفظ الدعوة كصورة</button>
+              <p class="note">احتفظ بالصورة في معرض هاتفك وأظهرها عند الدخول.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <h2 class="title">شاركونا فرحتنا</h2>
+          <button class="btn btn-primary" id="share">مشاركة الدعوة عبر واتساب</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        بكل الحب ✦ <span id="foot"></span>
+        <div id="tool">
+          <strong>مولّد روابط الضيوف</strong
+          ><textarea
+            id="n-in"
+            rows="6"
+            placeholder="كل سطر: الاسم ثم رقم الموبايل (اختياري)&#10;أحمد حسن, 01012345678&#10;منى سالم"
+          ></textarea>
+          <button class="btn btn-outline" id="gen" type="button">توليد الروابط</button>
+          <div id="n-out"></div>
+        </div>
+      </div>
+    </footer>
+
+    <audio id="bgm" loop preload="none"></audio>
+    <button class="music" id="music" aria-label="تشغيل الموسيقى"><span>♫</span></button>
+
+    <script src="js/config.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/intro.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/rsvp.js"></script>
+    <script src="js/share.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/reveal.js"></script>
+  </body>
+</html>
