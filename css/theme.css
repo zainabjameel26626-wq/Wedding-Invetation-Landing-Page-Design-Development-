@@ -1,0 +1,50 @@
+/* THEMES — colors for each theme. Pick one with CONFIG.theme in js/config.js */
+
+:root {
+  --bg: #fbf8f3;
+  --surface: #fff;
+  --ink: #2e2a26;
+  --muted: #80776b;
+  --accent: #b08a47;
+  --accent-dark: #80622c;
+  --line: #e6dccb;
+  --shadow: 0 16px 45px rgba(65, 46, 22, 0.09);
+  --serif: "Amiri", serif;
+  --script: "Aref Ruqaa", "Great Vibes", cursive;
+  --sans: "Cairo", sans-serif;
+}
+body.theme-soft-pink {
+  --bg: #fbf5f6;
+  --surface: #fff;
+  --ink: #3f3135;
+  --muted: #8d7880;
+  --accent: #bd8294;
+  --accent-dark: #8e596c;
+  --line: #eedde2;
+}
+body.theme-luxurious-night {
+  --bg: #14131b;
+  --surface: #211f2a;
+  --ink: #f7efe1;
+  --muted: #c0b4a2;
+  --accent: #d2ad68;
+  --accent-dark: #f0d49c;
+  --line: #49404b;
+  --shadow: 0 16px 45px rgba(0, 0, 0, 0.3);
+}
+body.theme-romantic-burgundy {
+  --bg: #f4ece6;
+  --surface: #fffaf6;
+  --ink: #3b2a2d;
+  --muted: #8a7276;
+  --accent: #7a2434;
+  --accent-dark: #5a1624;
+  --line: #e4d2cc;
+  --shine: #c98a93;
+  --shadow: 0 16px 45px rgba(90, 22, 36, 0.14);
+}
+body.theme-romantic-burgundy::before {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(150, 60, 80, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(150, 60, 80, 0.1), transparent 45%);
+}

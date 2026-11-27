@@ -1,0 +1,216 @@
+/* ANIMATIONS — entrance effects, shine, frames, sheen, reveal-on-scroll */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(176, 138, 71, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(176, 138, 71, 0.12), transparent 45%);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+.hero h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 700 clamp(3.4rem, 15vw, 6.2rem)/1 var(--script);
+  margin: 10px 0 0;
+}
+.n {
+  display: block;
+  line-height: 2;
+  padding: 0.05em 0.3em;
+  background: linear-gradient(
+    100deg,
+    var(--accent-dark) 20%,
+    var(--shine, #ecd596) 45%,
+    var(--accent-dark) 70%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    rise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    shine 6s linear 1.4s infinite;
+}
+.n:last-child {
+  animation-delay: 0.6s, 2s;
+}
+.amp {
+  font: 400 2rem var(--serif);
+  color: var(--accent);
+  animation: pop 0.9s 0.35s both;
+}
+.hero .pre {
+  animation: fadeUp 1.2s both;
+}
+.hero .date {
+  animation: track 2s 0.9s both;
+}
+.collage {
+  gap: 20px;
+  padding: 10px;
+}
+.frame {
+  position: relative;
+  margin: 0;
+  height: 100%;
+  padding: 7px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: pop2 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s both;
+}
+.frame:nth-child(2) {
+  animation-delay: 1.05s;
+}
+.frame:nth-child(3) {
+  animation-delay: 1.3s;
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid var(--accent);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: glow 4s ease-in-out infinite;
+}
+.collage figure:first-child {
+  grid-row: span 2;
+}
+.rule::before,
+.rule::after {
+  transform: scaleX(0);
+  transition: transform 1.6s 0.3s ease;
+}
+.rule::before {
+  transform-origin: 100% 50%;
+}
+.rule::after {
+  transform-origin: 0 50%;
+}
+.reveal.in .rule::before,
+.reveal.in .rule::after {
+  transform: scaleX(1);
+}
+.reveal {
+  filter: blur(5px);
+  transition:
+    opacity 0.9s,
+    transform 0.9s,
+    filter 0.9s;
+}
+.reveal.in {
+  filter: none;
+}
+.cd div {
+  animation: fadeUp 1s both;
+}
+.cd div:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.cd div:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.cd div:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.btn-primary {
+  background-image: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  animation: sheen 4.5s ease-in-out infinite;
+}
+.card {
+  position: relative;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background-size: 200% 100%;
+  animation: slide 4s linear infinite;
+}
+#ticket-box.show {
+  animation: fadeUp 0.8s both;
+}
+@keyframes drift {
+  to {
+    transform: translate3d(0, -3%, 0) scale(1.08);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(8px);
+  }
+}
+@keyframes shine {
+  to {
+    background-position: -220% 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-30deg);
+  }
+}
+@keyframes pop2 {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.94);
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes track {
+  from {
+    opacity: 0;
+    letter-spacing: 0.4em;
+  }
+}
+@keyframes glow {
+  50% {
+    opacity: 1;
+    inset: -12px;
+  }
+}
+@keyframes sheen {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@keyframes slide {
+  to {
+    background-position: 200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    filter: none;
+  }
+  .rule::before,
+  .rule::after {
+    transform: none;
+  }
+  .n {
+    color: var(--accent-dark);
+    background: none;
+  }
+}
